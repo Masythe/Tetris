@@ -15,7 +15,7 @@
 
 **工作量说明**：文件数不代表工作量。成员 B 的 4 个文件里 `GameEngine` 是全项目逻辑最重的一个；成员 C 的 12 个文件里有 4 个是小的资源/配置文件；成员 D 的测试文件单个都不大。四人实际工作量大致相当。
 
-**并行原则**：所有接口签名已在 [agreement.md](file:///e:/CsharpWork/TetrisSolution/TetrisSolution/agreement.md) 定稿，骨架代码也已存在（方法暂为 `throw NotImplementedException()`）。因此**四人都可立即开工**，按约定接口写代码、先能编译通过；功能验证和测试等所依赖的方法真正实现后再跑：
+**并行原则**：所有接口签名已在 [agreement.md](agreement.md) 定稿，骨架代码也已存在（方法暂为 `throw NotImplementedException()`）。因此**四人都可立即开工**，按约定接口写代码、先能编译通过；功能验证和测试等所依赖的方法真正实现后再跑：
 
 ```
 成员 A（底层） ──实现完成──▶ 供 B/D 验证
