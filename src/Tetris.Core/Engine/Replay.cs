@@ -2,15 +2,24 @@
 // 文件定位：Replay.cs —— 录制与回放
 // 功能定义：
 //   - 以“种子 + 命令序列”记录整局，支持确定性回放
-// 依赖：
-//   - GameCommand（Enums）
-//   - GameState、MatchState（Models）
-//   - GameEngine、MatchEngine（Engine）—— 回放时驱动重演
+// 依赖接口用法（本文件实际调用的外部接口）：
+//   - SeededPieceProvider(int seed) : IPieceProvider —— 用录制的种子重建方块来源
+//   - GameEngine(IPieceProvider) / NewGame() : GameState / Step(GameState, GameCommand) : GameState
+//       —— 单人回放时逐条重演命令
+//   - MatchEngine(IPieceProvider, IPieceProvider) / NewMatch() : MatchState
+//       / Step(MatchState, int playerIndex, GameCommand) : MatchState —— 双人回放
+//   - GameCommand（Enums）—— 命令序列的元素类型
+//   - GameState / MatchState（Models）—— 回放的返回载体
 // 对外接口：
-//   - ReplayCommand(int Tick, int PlayerIndex, GameCommand Command)
-//   - ReplayData(IReadOnlyList<int> Seeds, IReadOnlyList<ReplayCommand> Commands)
-//   - ReplayRecorder.Start(IReadOnlyList<int> seeds) / Record(tick, player, cmd) / ToData()
-//   - ReplayPlayer.ReplaySingle(ReplayData) : GameState / ReplayMatch(ReplayData) : MatchState
+//   - record ReplayCommand(int Tick, int PlayerIndex, GameCommand Command)
+//       字段：Tick 重力步进序号；PlayerIndex 0/1（单人忽略）；Command 该步的命令
+//   - record ReplayData(IReadOnlyList<int> Seeds, IReadOnlyList<ReplayCommand> Commands)
+//       字段：Seeds 单人 1 个 / 双人 2 个；Commands 按 Tick 排序的命令序列
+//   - ReplayRecorder.Start(IReadOnlyList<int> seeds) : void —— 开始录制，清空旧记录
+//   - ReplayRecorder.Record(int tick, int playerIndex, GameCommand command) : void —— 追加一条命令
+//   - ReplayRecorder.ToData() : ReplayData —— 导出可序列化的录制数据
+//   - ReplayPlayer.ReplaySingle(ReplayData data) : GameState —— 回放单人局，返回终态
+//   - ReplayPlayer.ReplayMatch(ReplayData data) : MatchState —— 回放双人局，返回终态
 // 关键约定：
 //   - Tick 为重力步进序号，命令按 tick 排序，保证回放精确到每一步
 //   - 单人：Seeds 含 1 个；双人：Seeds 含 2 个（对应 Player1/Player2）

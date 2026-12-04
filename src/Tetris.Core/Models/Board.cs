@@ -2,17 +2,26 @@
 // 文件定位：Board.cs —— 棋盘（固定方块网格）
 // 功能定义：
 //   - 维护网格并保存已固定方块；支持锁定、消行、插入垃圾行、深拷贝
-// 依赖：
-//   - TetrominoType（Enums）
+// 依赖接口用法（本文件实际调用的外部接口）：
+//   - TetrominoType（Enums）—— 方块种类枚举
+//       用法：作为网格元素类型 TetrominoType?（null 表示空格）
+//   - Tetromino（Models）—— 活动方块
+//       用法：Lock(Tetromino piece) 中读取 piece.Cells（IEnumerable<Position>，绝对坐标）
+//   - Position（Models）—— 坐标，带 int X / int Y
+//       用法：遍历 piece.Cells 时取 cell.X / cell.Y 定位网格
+//   - 说明：尺寸由构造参数传入（调用方通常取自 GameRules），本类不直接引用 GameRules
 // 对外接口：
 //   - Board(int width, int height)
-//   - this[int x, int y] : TetrominoType? —— 只读索引器
-//   - InBounds(int x, int y) : bool
-//   - IsEmpty(int x, int y) : bool
-//   - Lock(Tetromino piece) —— 将方块写入网格
-//   - ClearFullLines() : int —— 消除满行并返回消除行数
-//   - AddGarbageLine(int holeColumn) —— 底部插入一行垃圾行（仅该列为空），整体上移
-//   - Clone() : Board
+//       参数：width 列数；height 行数（一般传 GameRules.BoardWidth / BoardHeight）
+//   - Width : int —— 只读，列数
+//   - Height : int —— 只读，行数
+//   - this[int x, int y] : TetrominoType? —— 只读索引器，返回该格方块类型或 null
+//   - InBounds(int x, int y) : bool —— 坐标 (x,y) 是否在棋盘范围内
+//   - IsEmpty(int x, int y) : bool —— 该格是否为空（null）
+//   - Lock(Tetromino piece) : void —— 把方块各格写入网格；越界由调用方先做碰撞检测
+//   - ClearFullLines() : int —— 消除所有满行、上方下移；返回消除行数（0~4）
+//   - AddGarbageLine(int holeColumn) : void —— 底部插入一行垃圾（仅 holeColumn 为空），原内容上移
+//   - Clone() : Board —— 深拷贝，改副本不影响原棋盘
 // 关键约定：
 //   - 尺寸来自 GameRules.BoardWidth/BoardHeight，本类不写死常量
 //   - 网格存储 TetrominoType?（null=空），不含颜色信息

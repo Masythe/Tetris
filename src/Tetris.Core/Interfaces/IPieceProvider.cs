@@ -3,9 +3,13 @@
 // 功能定义：
 //   - 抽象“下一个方块类型”的获取，隔离随机性，便于测试替身与回放复现
 // 依赖：
-//   - TetrominoType（Enums）
-// 对外接口：
+//   - TetrominoType（Enums）—— Next() 的返回类型
+// 对外接口（接口契约，实现方必须提供）：
 //   - TetrominoType Next()
+//       返回：下一个方块类型；每次调用推进内部序列
+//       约定：生产实现 SeededPieceProvider（7-bag，同 seed 同序列）；
+//             测试替身 SequencePieceProvider（固定序列，见 tests/TestDoubles）
+//       注意：随机数只允许出现在实现内部，引擎/规则/碰撞不得产生随机数
 // 关键约定：
 //   - 生产实现为 7-bag 的 SeededPieceProvider（同 seed 同序列）
 //   - 测试替身为 SequencePieceProvider（固定序列，见 tests/TestDoubles）

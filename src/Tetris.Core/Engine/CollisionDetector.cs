@@ -2,10 +2,15 @@
 // 文件定位：CollisionDetector.cs —— 无状态碰撞检测
 // 功能定义：
 //   - 判断一组绝对坐标能否放入棋盘（边界内且与已固定方块不重叠）
-// 依赖：
-//   - Board、Position（Models）
+// 依赖接口用法（本文件实际调用的外部接口）：
+//   - Board.InBounds(int x, int y) : bool —— 判断坐标是否越界
+//   - Board.this[int x, int y] : TetrominoType? —— 读取该格是否已有方块（null=空）
+//   - Position —— 坐标，取 cell.X / cell.Y 逐个检查
+//   - 说明：不调用 Board 的写方法，只读取；不修改棋盘
 // 对外接口：
 //   - static bool CanPlace(Board board, IEnumerable<Position> cells)
+//       参数：board 目标棋盘；cells 待放置的绝对坐标集合（可由 Tetromino.Cells 获得）
+//       返回：true 全部在边界内且不与已固定方块重叠；false 任一越界或重叠
 // 关键约定：
 //   - 无状态纯函数，不修改棋盘
 //   - 输入为绝对坐标（可由 Tetromino.Cells 获得）
