@@ -1,0 +1,9 @@
+<!-- =====================================================================
+     文件定位：Styles.xaml —— 按钮、文字、卡片样式
+     功能定义：统一 UI 控件（按钮、文字、卡片）样式
+     依赖：Colors.xaml（可能引用其画刷）
+     约定：与 Colors.xaml 一起在 App.xaml 的 MergedDictionaries 中合并
+===================================================================== -->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+</ResourceDictionary>

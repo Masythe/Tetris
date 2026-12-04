@@ -1,0 +1,9 @@
+<!-- =====================================================================
+     文件定位：Colors.xaml —— 暗色主题与方块颜色
+     功能定义：定义窗口背景、七种方块颜色等画刷资源
+     依赖：无
+     约定：方块类型 → 颜色 的映射集中在此，供 GameBoardControl 等引用
+===================================================================== -->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+</ResourceDictionary>
